@@ -224,6 +224,7 @@
                 <TextBlock FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" Text="&#xE8A5;" FontSize="56" Foreground="#C7CBD1" HorizontalAlignment="Center"/>
                 <TextBlock Text="Přetáhněte sem PDF soubory nebo obrázky" FontSize="18" Foreground="#6B7280" Margin="0,14,0,4" HorizontalAlignment="Center"/>
                 <TextBlock Text="Stránky pak můžete přetahovat myší, otáčet, mazat, podepisovat a uložit jako nové PDF." Foreground="#9CA3AF" HorizontalAlignment="Center"/>
+                <TextBlock x:Name="VersionHint" Foreground="#C7CBD1" FontSize="11" Margin="0,18,0,0" HorizontalAlignment="Center"/>
             </StackPanel>
 
             <Border x:Name="BusyOverlay" Background="#99FFFFFF" Visibility="Collapsed">

@@ -48,10 +48,14 @@ $sums = Get-ChildItem $dist -Filter *.exe | ForEach-Object {
 [IO.File]::WriteAllText((Join-Path $dist 'SHA256SUMS.txt'), ($sums -join "`n") + "`n", $utf8)
 
 # 4) uložit kód a vydat verzi
-git add -A
+# git a gh píšou běžná hlášení do stderr – Windows PowerShell by je bral jako chyby, proto kontrolujeme jen návratové kódy
+$ErrorActionPreference = 'Continue'
+git add -A 2>$null
 git commit -m "Verze $Version" | Out-Null
+if ($LASTEXITCODE -ne 0) { throw "Uložení změn (commit) selhalo." }
 git tag "v$Version"
-git push origin HEAD --tags
+if ($LASTEXITCODE -ne 0) { throw "Vytvoření značky v$Version selhalo." }
+git push origin HEAD --tags 2>&1 | Out-Host
 if ($LASTEXITCODE -ne 0) { throw "Nahrání kódu na GitHub selhalo." }
 gh release create "v$Version" "$dist\PDF-Editor-Instalace.exe" "$dist\PdfEditor.exe" "$dist\SHA256SUMS.txt" `
     --title "PDF Editor $Version" --notes $Notes

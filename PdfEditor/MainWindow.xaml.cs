@@ -27,6 +27,7 @@ namespace PdfEditor
         public MainWindow()
         {
             InitializeComponent();
+            VersionHint.Text = "Verze " + InstallInfo.Version;
             PageList.ItemsSource = Pages;
             Pages.CollectionChanged += (_, _) => Refresh();
             Refresh();

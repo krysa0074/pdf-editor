@@ -10,7 +10,7 @@ namespace PdfEditor
     {
         public const string AppName = "PDF Editor";
         public const string ExeName = "PdfEditor.exe";
-        public const string Version = "1.4.1";
+        public const string Version = "1.4.2";
         public const string UninstallKey = @"Software\Microsoft\Windows\CurrentVersion\Uninstall\PdfEditor";
         public const string ProgId = "PdfEditor.Document";
 
