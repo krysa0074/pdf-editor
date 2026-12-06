@@ -34,7 +34,6 @@ namespace PdfEditor
             Loaded += async (_, _) =>
             {
                 Updater.CleanupAfterUpdate();
-                if (App.JustUpdated) LoveNote.ShowIfDue(this);
                 // Look for a new version at every start and then regularly while the app stays open.
                 var timer = new System.Windows.Threading.DispatcherTimer { Interval = TimeSpan.FromHours(3) };
                 timer.Tick += async (_, _) => await CheckForUpdatesAsync(manual: false);

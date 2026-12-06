@@ -12,7 +12,7 @@
     <ApplicationIcon>..\PdfEditor\app.ico</ApplicationIcon>
     <StartupObject>PdfEditorSetup.Program</StartupObject>
     <Product>PDF Editor – instalace</Product>
-    <Version>1.4.3</Version>
+    <Version>1.4.4</Version>
     <DebugType>none</DebugType>
     <GenerateDocumentationFile>false</GenerateDocumentationFile>
   </PropertyGroup>
