@@ -10,7 +10,7 @@
     <AssemblyName>PdfEditor</AssemblyName>
     <RootNamespace>PdfEditor</RootNamespace>
     <Product>PDF Editor</Product>
-    <Version>1.4.0</Version>
+    <Version>1.4.1</Version>
     <ApplicationIcon>app.ico</ApplicationIcon>
   </PropertyGroup>
 
