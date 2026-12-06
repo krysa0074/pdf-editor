@@ -38,7 +38,8 @@ namespace PdfEditorSetup
                 try
                 {
                     Installer.Install(InstallInfo.InstallDir, desktop, openWith);
-                    Process.Start(new ProcessStartInfo(InstallInfo.ExePath) { UseShellExecute = true, WorkingDirectory = InstallInfo.InstallDir });
+                    // --updated lets the new version know it was just updated (e.g. to show what's new once)
+                    Process.Start(new ProcessStartInfo(InstallInfo.ExePath, "--updated") { UseShellExecute = true, WorkingDirectory = InstallInfo.InstallDir });
                     return 0;
                 }
                 catch (Exception ex)

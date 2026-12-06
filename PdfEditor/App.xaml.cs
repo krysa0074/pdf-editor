@@ -5,9 +5,13 @@ namespace PdfEditor
 {
     public partial class App : Application
     {
+        /// <summary>True when the updater has just installed this version and restarted the app.</summary>
+        public static bool JustUpdated { get; private set; }
+
         protected override void OnStartup(StartupEventArgs e)
         {
             base.OnStartup(e);
+            JustUpdated = e.Args.Contains("--updated");
             if (e.Args.Contains("--uninstall"))
             {
                 Uninstaller.Run(quiet: e.Args.Contains("--quiet"));

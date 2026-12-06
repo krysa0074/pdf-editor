@@ -158,7 +158,7 @@ namespace PdfEditor
                 File.Move(self, old);
                 try { File.Move(file, self); }
                 catch { File.Move(old, self); throw; }
-                Process.Start(new ProcessStartInfo(self) { UseShellExecute = true });
+                Process.Start(new ProcessStartInfo(self, "--updated") { UseShellExecute = true });
             }
         }
 

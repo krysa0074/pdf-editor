@@ -34,7 +34,13 @@ namespace PdfEditor
             Loaded += async (_, _) =>
             {
                 Updater.CleanupAfterUpdate();
-                if (Updater.ShouldAutoCheck()) await CheckForUpdatesAsync(manual: false);
+                if (App.JustUpdated) LoveNote.ShowIfDue(this);
+                // Look for a new version at every start and then regularly while the app stays open.
+                var timer = new System.Windows.Threading.DispatcherTimer { Interval = TimeSpan.FromHours(3) };
+                timer.Tick += async (_, _) => await CheckForUpdatesAsync(manual: false);
+                timer.Start();
+                await Task.Delay(1500);   // let the window finish appearing first
+                await CheckForUpdatesAsync(manual: false);
                 await Task.Delay(15000);
                 Updater.CleanupAfterUpdate();
             };
@@ -43,6 +49,7 @@ namespace PdfEditor
         // ---------- updates ----------
 
         private UpdateRelease _pendingUpdate;
+        private Version _offeredVersion;   // a version the user already said "later" to in this session
 
         private async Task CheckForUpdatesAsync(bool manual)
         {
@@ -56,6 +63,7 @@ namespace PdfEditor
                     UpdateText.Text = $"Je dostupná nová verze {r.Version.ToString(3)} (máte {InstallInfo.Version}).";
                     UpdateBar.Visibility = Visibility.Visible;
                     if (manual) Status("Nalezena nová verze.");
+                    if (manual || r.Version != _offeredVersion) OfferUpdate(r);
                 }
                 else if (manual)
                 {
@@ -80,6 +88,18 @@ namespace PdfEditor
             if (_pendingUpdate == null) return;
             var notes = string.IsNullOrWhiteSpace(_pendingUpdate.Notes) ? "(bez popisu)" : _pendingUpdate.Notes.Trim();
             MessageBox.Show(this, notes, $"Novinky ve verzi {_pendingUpdate.Version.ToString(3)}", MessageBoxButton.OK, MessageBoxImage.Information);
+        }
+
+        /// <summary>Asks right away whether to install the new version (the bar stays visible if the user says later).</summary>
+        private void OfferUpdate(UpdateRelease r)
+        {
+            _offeredVersion = r.Version;
+            if (IsBusy) return;   // don't interrupt a running save/compress; the bar is still there
+            var notes = string.IsNullOrWhiteSpace(r.Notes) ? "" : "\n\nCo je nového:\n" + r.Notes.Trim();
+            var answer = MessageBox.Show(this,
+                $"Je dostupná nová verze PDF Editoru {r.Version.ToString(3)} (máte {InstallInfo.Version}).{notes}\n\nNainstalovat ji teď? Zabere to jen chvilku.",
+                "Nová verze PDF Editoru", MessageBoxButton.YesNo, MessageBoxImage.Information, MessageBoxResult.Yes);
+            if (answer == MessageBoxResult.Yes) UpdateNow_Click(this, null);
         }
 
         private async void UpdateNow_Click(object sender, RoutedEventArgs e)
@@ -173,6 +193,8 @@ namespace PdfEditor
             BusyOverlay.Visibility = text == null ? Visibility.Collapsed : Visibility.Visible;
             IsEnabled = text == null;
         }
+
+        private bool IsBusy => BusyOverlay.Visibility == Visibility.Visible;
 
         private IProgress<string> BusyProgress() => new Progress<string>(s => BusyText.Text = s);
 

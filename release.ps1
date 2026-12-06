@@ -11,7 +11,8 @@ $ErrorActionPreference = 'Stop'
 Set-Location $PSScriptRoot
 
 if ($Version -notmatch '^\d+\.\d+\.\d+$') { throw "Verze musí být ve tvaru 1.2.3" }
-if (Get-Process PdfEditor -ErrorAction SilentlyContinue) { throw "Zavřete nejdřív PDF Editor." }
+# vadí jen spuštěná kopie ze složky tohoto projektu (nainstalovaná aplikace může klidně běžet)
+if (Get-Process PdfEditor -ErrorAction SilentlyContinue | Where-Object { $_.Path -like "$PSScriptRoot\*" }) { throw "Zavřete nejdřív PDF Editor spuštěný ze složky projektu." }
 
 # 1) číslo verze do všech míst
 $utf8 = New-Object System.Text.UTF8Encoding $false
