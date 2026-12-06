@@ -140,7 +140,8 @@ namespace PdfEditor
             EmptyHint.Visibility = Pages.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
             BtnSave.IsEnabled = Pages.Count > 0;
             BtnUndo.IsEnabled = _undo.Count > 0;
-            Title = _currentPath == null ? "PDF Editor" : $"{Path.GetFileName(_currentPath)} – PDF Editor";
+            var app = $"PDF Editor {InstallInfo.Version}";
+            Title = _currentPath == null ? app : $"{Path.GetFileName(_currentPath)} – {app}";
             UpdateSelectionButtons();
         }
 
