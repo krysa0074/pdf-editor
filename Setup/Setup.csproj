@@ -1,0 +1,32 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net48</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <LangVersion>latest</LangVersion>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <AssemblyName>PDF-Editor-Instalace</AssemblyName>
+    <RootNamespace>PdfEditorSetup</RootNamespace>
+    <ApplicationIcon>..\PdfEditor\app.ico</ApplicationIcon>
+    <StartupObject>PdfEditorSetup.Program</StartupObject>
+    <Product>PDF Editor – instalace</Product>
+    <Version>1.4.0</Version>
+    <DebugType>none</DebugType>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Windows.Forms" />
+    <Compile Include="..\Shared\InstallInfo.cs" Link="InstallInfo.cs" />
+    <Resource Include="..\PdfEditor\app.ico" Link="app.ico" />
+    <EmbeddedResource Include="..\Aplikace\PdfEditor.exe" LogicalName="PdfEditor.exe" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" />
+  </ItemGroup>
+
+</Project>
